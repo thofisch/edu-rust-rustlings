@@ -31,7 +31,6 @@ enum ParsePersonError {
     ParseInt(ParseIntError),
 }
 
-// I AM NOT DONE
 
 // Steps:
 // 1. If the length of the provided string is 0, an error should be returned
@@ -52,6 +51,39 @@ enum ParsePersonError {
 impl FromStr for Person {
     type Err = ParsePersonError;
     fn from_str(s: &str) -> Result<Person, Self::Err> {
+        if s.len()==0 {
+            return Err(ParsePersonError::Empty);
+        }
+
+        let mut tokens = s.split(",");
+        if tokens.clone().count()!=2 {
+            return Err(ParsePersonError::BadLen);
+        }
+
+        let name = tokens.next();
+        if name.is_none() {
+            return Err(ParsePersonError::NoName);
+        }
+
+        let name = name.unwrap().to_string();
+        if name.len()==0 {
+            return Err(ParsePersonError::NoName);
+        }
+
+        let age = tokens.next();
+        if age.is_none() {
+            return Err(ParsePersonError::BadLen);
+        }
+
+        let age = age.unwrap().parse::<usize>();
+        if age.is_err() {
+            return Err(ParsePersonError::ParseInt(age.unwrap_err()));
+        }
+
+        return Ok(Person {
+            name,
+            age: age.unwrap()
+        })
     }
 }
 

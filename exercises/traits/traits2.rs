@@ -8,14 +8,20 @@
 //
 // Execute `rustlings hint traits2` or use the `hint` watch subcommand for a hint.
 
-// I AM NOT DONE
-
 trait AppendBar {
     fn append_bar(self) -> Self;
 }
 
 // TODO: Implement trait `AppendBar` for a vector of strings.
+impl AppendBar for Vec<String> {
+    // TODO: Implement `AppendBar` for type `String`.
 
+    fn append_bar(self) -> Self {
+        let mut x = self.clone();
+        x.push(String::from("Bar"));
+        x
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
